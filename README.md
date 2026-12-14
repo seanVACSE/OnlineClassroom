@@ -18,6 +18,8 @@ Winter includes two winter-themed crosswords (12 words for grades 2–3 and 20 f
 
 The drawing currently uses a blank page. To use a Canva design, export the page as a PNG, add it to `src/assets/winter`, and change the `drawing` import in `src/tools/winter/Winter.tsx` to that PNG. The workspace cannot use a PDF directly. Keep the `fileName` value in the winter assignment unchanged to preserve saved student work, and rebuild and deploy after changing the image.
 
+The Winter activity buttons use `src/assets/winter/winterDrawing.png` for drawing, `src/assets/winter/crossPuzzle.png` for both crosswords, and `src/assets/winter/wordStrings.png` for Word Trails. Rebuild and deploy after changing an icon.
+
 ## Shape Playground
 
 Select a shape or text and drag its round handles to resize it, or drag the handle above it to rotate it. The handles have larger touch targets to make them easier to use on a touchscreen. Choose Text to add words, then edit them in the text field; use the color palette to change the selected text's color.

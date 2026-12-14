@@ -2,6 +2,9 @@ import { ArrowLeft, Grid2X2, Paintbrush, Waypoints } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { TracingAssignment } from '../../data/tracingAssets'
 import drawing from '../../assets/winter/drawing.svg'
+import drawingIcon from '../../assets/winter/winterDrawing.png'
+import crosswordIcon from '../../assets/winter/crossPuzzle.png'
+import wordTrailsIcon from '../../assets/winter/wordStrings.png'
 import { TracingWorkspace } from '../tracing/TracingWorkspace'
 import '../tracing/Tracing.css'
 import '../thanksgiving/Thanksgiving.css'
@@ -22,19 +25,19 @@ export function WinterPage() {
       <h2>Choose an activity</h2>
       <div className="tracing-assignment-grid thanksgiving-activity-grid">
         <Link className="tracing-assignment-link" to="/tools/winter/drawing">
-          <span className="tracing-assignment-image"><Paintbrush size={64} aria-hidden="true" /></span>
+          <span className="tracing-assignment-image"><Paintbrush size={64} aria-hidden="true" /><img src={drawingIcon} alt="" /></span>
           <span className="tracing-assignment-title">Winter Drawing</span>
         </Link>
         <Link className="tracing-assignment-link" to="/tools/winter/crossword">
-          <span className="tracing-assignment-image"><Grid2X2 size={76} strokeWidth={1.5} aria-hidden="true" /></span>
+          <span className="tracing-assignment-image"><Grid2X2 size={76} strokeWidth={1.5} aria-hidden="true" /><img src={crosswordIcon} alt="" /></span>
           <span className="tracing-assignment-title">Crossword 2–3</span>
         </Link>
         <Link className="tracing-assignment-link" to="/tools/winter/crossword-4-6">
-          <span className="tracing-assignment-image"><Grid2X2 size={76} strokeWidth={1.5} aria-hidden="true" /></span>
+          <span className="tracing-assignment-image"><Grid2X2 size={76} strokeWidth={1.5} aria-hidden="true" /><img src={crosswordIcon} alt="" /></span>
           <span className="tracing-assignment-title">Crossword 4–6</span>
         </Link>
         <Link className="tracing-assignment-link" to="/tools/winter/word-trails">
-          <span className="tracing-assignment-image"><Waypoints size={76} strokeWidth={1.5} aria-hidden="true" /></span>
+          <span className="tracing-assignment-image"><Waypoints size={76} strokeWidth={1.5} aria-hidden="true" /><img src={wordTrailsIcon} alt="" /></span>
           <span className="tracing-assignment-title">Word Trails</span>
         </Link>
       </div>

@@ -2,12 +2,12 @@ import type { TrailPuzzle } from '../thanksgiving/wordTrailsData'
 
 // Each path fills its cells in order; together the paths use every letter.
 const paths = [
-  [12, 7, 14, 9, 16, 11], [0, 6, 1, 2, 3, 4], [5, 10, 17, 23, 29],
-  [35, 34, 33, 28], [22, 15, 8, 13, 18], [24, 30, 31], [32, 27, 21, 20], [19, 26, 25],
+  [0, 1, 7, 8, 2, 3, 4, 5], [25, 24, 30, 31], [26, 32, 33, 27, 28],
+  [23, 29, 35, 34], [15, 9, 10, 11, 17], [21, 22, 16], [20, 14, 13, 19], [6, 12, 18],
 ]
 const secondPaths = [
-  [4, 9, 16, 21, 28, 33], [5, 11, 10, 17, 23, 22], [29, 35, 34, 27, 32, 31, 30],
-  [24, 18, 25, 26, 19], [12, 6, 0, 1, 2], [3, 8, 7, 13], [20, 15, 14],
+  [5, 11, 10, 16, 17, 23, 29, 35], [22, 28, 34, 33, 27, 21], [15, 9, 8, 7, 13],
+  [31, 32, 26, 20, 14], [30, 24, 25, 19, 18], [12, 6, 0, 1], [2, 3, 4],
 ]
 
 function puzzle(id: string, name: string, theme: string, answers: string[], wordPaths: number[][]): TrailPuzzle {
@@ -22,7 +22,7 @@ function puzzle(id: string, name: string, theme: string, answers: string[], word
 
 export const winterTrailPuzzles: TrailPuzzle[] = [
   puzzle('winter-days', 'Winter Days', 'What might you see or wear on a winter day?',
-    ['WINTER', 'MITTEN', 'SCARF', 'SNOW', 'BOOTS', 'ICE', 'COLD', 'SKI'], paths),
+    ['SNOWFALL', 'WIND', 'SCARF', 'COAT', 'MITTS', 'TEA', 'COLD', 'FOX'], paths),
   puzzle('celebrations', 'Winter Celebrations', 'Find words for a cozy winter celebration.',
-    ['CHEERS', 'LIGHTS', 'HOLIDAY', 'PARTY', 'COCOA', 'GIFT', 'JOY'], secondPaths),
+    ['HOLIDAYS', 'LIGHTS', 'BELLS', 'PARTY', 'COCOA', 'GIFT', 'JOY'], secondPaths),
 ]
