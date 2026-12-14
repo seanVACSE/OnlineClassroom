@@ -87,3 +87,15 @@ test('new winter challenge words reveal their shared letters with existing words
     assert.equal(revealedLetter(cell, [word.id]), wordCells(word).find((part) => part.row === cell.row && part.col === cell.col).letter)
   }
 })
+
+test('familiar upper winter words reveal their shared crossings', () => {
+  const cells = buildCrosswordCells(winterUpperCrosswordSize, winterUpperCrosswordWords)
+  for (const [answer, crossing] of [['FIREPLACE', 'frosty'], ['SKATES', 'snowflake'], ['SNOWMAN', 'celebration']]) {
+    const word = winterUpperCrosswordWords.find((item) => item.answer === answer)
+    const cell = cells.find((item) => item.words.some((itemWord) => itemWord.id === word.id) &&
+      item.words.some((itemWord) => itemWord.id === crossing))
+    assert.ok(cell, `${answer} must cross ${crossing}`)
+    assert.equal(matchesAnswer(` ${answer.toLowerCase()} `, word), true)
+    assert.equal(revealedLetter(cell, [word.id]), wordCells(word).find((part) => part.row === cell.row && part.col === cell.col).letter)
+  }
+})
