@@ -275,15 +275,15 @@ export function TracingWorkspace({ turkeyAssignment, winterAssignment }: { turke
     }
   }
 
-  const back = winterAssignment ? '/tools/winter' : turkeyAssignment ? '/tools/thanksgiving' : '/tools/tracing'
-  const backLabel = winterAssignment ? 'Back to Winter' : turkeyAssignment ? 'Back to Thanksgiving' : 'Back to assignments'
+  const back = winterAssignment ? '/tools/winter/drawing' : turkeyAssignment ? '/tools/thanksgiving' : '/tools/tracing'
+  const backLabel = winterAssignment ? 'Back to winter drawings' : turkeyAssignment ? 'Back to Thanksgiving' : 'Back to assignments'
 
   return (
     <main ref={containerRef} className={`tracing-workspace${isFullscreen ? ' is-fullscreen' : ''}`}>
       <Link className="back-link" to={back}><ArrowLeft size={17} /> {backLabel}</Link>
       <h1>{assignment.name}</h1>
       {turkeyAssignment && <p className="turkey-instructions">Draw a disguise for your turkey so it will not be eaten!</p>}
-      {winterAssignment && <p className="turkey-instructions">Draw a winter picture and tell us about it!</p>}
+      {winterAssignment && <p className="turkey-instructions">Color or draw a winter picture and tell us about it!</p>}
 
       <div className="tracing-toolbar">
         <button type="button" className={tool === 'pen' && !isHandTool ? 'active' : ''} onClick={() => { setTool('pen'); setIsHandTool(false) }}>

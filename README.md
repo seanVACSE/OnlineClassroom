@@ -14,9 +14,11 @@ Word Trails has Thanksgiving Foods and Fall Things puzzles. Drag through adjacen
 
 ## Winter
 
-Winter includes two winter-themed crosswords (12 words for grades 2–3 and 20 for grades 4–6), two Word Trails puzzles, and a drawing activity with three writing prompts. The games work like their Thanksgiving counterparts; the grades 4–6 crossword and the drawing can be submitted as PDFs. Drawing and writing are saved locally on the device; use Start over between students on a shared device.
+Winter includes two winter-themed crosswords (15 words for grades 2–3 and 20 for grades 4–6), two Word Trails puzzles, and a drawing activity with three writing prompts. The games work like their Thanksgiving counterparts; the grades 4–6 crossword and the drawing can be submitted as PDFs. Drawing and writing are saved locally on the device; use Start over between students on a shared device.
 
-The drawing currently uses a blank page. To use a Canva design, export the page as a PNG, add it to `src/assets/winter`, and change the `drawing` import in `src/tools/winter/Winter.tsx` to that PNG. The workspace cannot use a PDF directly. Keep the `fileName` value in the winter assignment unchanged to preserve saved student work, and rebuild and deploy after changing the image.
+Winter Drawing offers a blank page and three coloring pictures: Fox in the Snow, Sledding Hill, and Winter Snow Day. Choose a picture to draw and write about it; each picture keeps its own locally saved drawing and writing. The blank page retains its previous saved work. Submit sends the selected picture and its writing as a PDF; Start over clears only that picture and writing.
+
+The coloring backgrounds are PNGs rendered from the PDFs in `src/assets/winter`. The workspace cannot use PDFs directly. To change a design, export the page as a PNG and update the corresponding import in `src/tools/winter/Winter.tsx`; keep its assignment ID and `fileName` value unchanged to preserve saved student work. Rebuild and deploy after changing an image.
 
 The Winter activity buttons use `src/assets/winter/winterDrawing.png` for drawing, `src/assets/winter/crossPuzzle.png` for both crosswords, and `src/assets/winter/wordStrings.png` for Word Trails. Rebuild and deploy after changing an icon.
 

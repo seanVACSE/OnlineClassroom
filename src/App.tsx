@@ -7,7 +7,7 @@ import { ShapeActivitySelect, ShapeGradeSelect, ShapeGame } from './tools/shape-
 import { ThanksgivingPage, TurkeyWorkspace } from './tools/thanksgiving/Thanksgiving'
 import { Crossword } from './tools/thanksgiving/Crossword'
 import { WordTrails } from './tools/thanksgiving/WordTrails'
-import { WinterPage, WinterWorkspace } from './tools/winter/Winter'
+import { WinterDrawingPage, WinterPage, WinterWorkspace } from './tools/winter/Winter'
 import turkeyLogo from './assets/thanksgiving/turkeys/turkeyLogo.webp'
 import './App.css'
 
@@ -81,7 +81,8 @@ function App() {
       <Route path="/tools/thanksgiving/crossword-4-6" element={<Crossword level="4-6" />} />
       <Route path="/tools/thanksgiving/word-trails" element={<WordTrails />} />
       <Route path="/tools/winter" element={<WinterPage />} />
-      <Route path="/tools/winter/drawing" element={<WinterWorkspace />} />
+      <Route path="/tools/winter/drawing" element={<WinterDrawingPage />} />
+      <Route path="/tools/winter/drawing/:drawingId" element={<WinterWorkspace />} />
       <Route path="/tools/winter/crossword" element={<Crossword theme="winter" />} />
       <Route path="/tools/winter/crossword-4-6" element={<Crossword theme="winter" level="4-6" />} />
       <Route path="/tools/winter/word-trails" element={<WordTrails theme="winter" />} />

@@ -77,7 +77,7 @@ export function Crossword({ level = '2-3', theme = 'thanksgiving' }: { level?: '
     <p className="crossword-intro">Choose a clue, type your answer, and check it. Correct words appear in the puzzle!</p>
     <div className="crossword-layout">
       <section className="crossword-board-section" aria-label="Crossword puzzle">
-        <p className={`crossword-scroll-hint${upper ? ' is-large' : ''}`}>Swipe the puzzle left or right to see the whole grid.</p>
+        <p className={`crossword-scroll-hint${size > 12 ? ' is-large' : ''}`}>Swipe the puzzle left or right to see the whole grid.</p>
         <div className="crossword-grid-scroll">
         <div className="crossword-grid" role="group" aria-label="Crossword grid" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, minWidth: Math.max(560, size * 48 + 16) }}>
           {cells.map((cell) => {

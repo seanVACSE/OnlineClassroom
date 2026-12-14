@@ -1,19 +1,22 @@
 import type { CrosswordWord } from '../thanksgiving/crosswordData'
 
-export const winterCrosswordSize = 11
+export const winterCrosswordSize = 13
 export const winterCrosswordWords: CrosswordWord[] = [
-  { id: 'mitten', number: 1, direction: 'down', row: 0, col: 3, answer: 'MITTEN', clue: 'A warm covering for your hand with one space for your fingers.' },
-  { id: 'ice', number: 2, direction: 'down', row: 0, col: 9, answer: 'ICE', clue: 'Water that has frozen solid.' },
-  { id: 'snow', number: 3, direction: 'down', row: 1, col: 1, answer: 'SNOW', clue: 'White flakes that fall from clouds when it is cold.' },
-  { id: 'cocoa', number: 4, direction: 'down', row: 1, col: 7, answer: 'COCOA', clue: 'A warm chocolate drink.' },
-  { id: 'gloves', number: 5, direction: 'across', row: 2, col: 5, answer: 'GLOVES', clue: 'These keep your hands warm and have a place for each finger.' },
-  { id: 'sled', number: 6, direction: 'down', row: 2, col: 10, answer: 'SLED', clue: 'You can ride this down a snowy hill.' },
-  { id: 'boots', number: 7, direction: 'across', row: 3, col: 0, answer: 'BOOTS', clue: 'Shoes that help keep your feet warm and dry in snow.' },
-  { id: 'snowman', number: 8, direction: 'across', row: 5, col: 2, answer: 'SNOWMAN', clue: 'A person-shaped figure made from snow.' },
-  { id: 'scarf', number: 8, direction: 'down', row: 5, col: 2, answer: 'SCARF', clue: 'You wrap this around your neck to stay warm.' },
-  { id: 'winter', number: 9, direction: 'down', row: 5, col: 5, answer: 'WINTER', clue: 'The cold season between fall and spring.' },
-  { id: 'coat', number: 10, direction: 'across', row: 7, col: 0, answer: 'COAT', clue: 'A warm layer you wear over your clothes outside.' },
-  { id: 'frost', number: 11, direction: 'across', row: 10, col: 4, answer: 'FROST', clue: 'Tiny ice crystals that can cover a cold window.' },
+  { id: 'frost', number: 1, direction: 'down', row: 0, col: 11, answer: 'FROST', clue: 'Tiny ice crystals that can cover a cold window.' },
+  { id: 'winter', number: 2, direction: 'across', row: 1, col: 6, answer: 'WINTER', clue: 'The cold season between fall and spring.' },
+  { id: 'gloves', number: 3, direction: 'down', row: 2, col: 5, answer: 'GLOVES', clue: 'These keep your hands warm and have a place for each finger.' },
+  { id: 'sled', number: 4, direction: 'across', row: 3, col: 4, answer: 'SLED', clue: 'You can ride this down a snowy hill.' },
+  { id: 'coat', number: 5, direction: 'down', row: 3, col: 9, answer: 'COAT', clue: 'A warm layer you wear over your clothes outside.' },
+  { id: 'boots', number: 6, direction: 'across', row: 4, col: 8, answer: 'BOOTS', clue: 'Shoes that help keep your feet warm and dry in snow.' },
+  { id: 'snowman', number: 7, direction: 'down', row: 4, col: 12, answer: 'SNOWMAN', clue: 'A person-shaped figure made from snow.' },
+  { id: 'mitten', number: 8, direction: 'down', row: 5, col: 3, answer: 'MITTEN', clue: 'A warm covering for your hand with one space for your fingers.' },
+  { id: 'snow', number: 9, direction: 'down', row: 5, col: 7, answer: 'SNOW', clue: 'White flakes that fall from clouds when it is cold.' },
+  { id: 'hibernate', number: 10, direction: 'across', row: 6, col: 2, answer: 'HIBERNATE', clue: 'Some animals do this to rest and save energy through the winter.' },
+  { id: 'icicle', number: 11, direction: 'down', row: 7, col: 1, answer: 'ICICLE', clue: 'A long, pointed piece of ice that hangs from a roof.' },
+  { id: 'scarf', number: 12, direction: 'down', row: 8, col: 10, answer: 'SCARF', clue: 'You wrap this around your neck to stay warm.' },
+  { id: 'ice', number: 13, direction: 'across', row: 9, col: 1, answer: 'ICE', clue: 'Water that has frozen solid.' },
+  { id: 'cocoa', number: 14, direction: 'across', row: 9, col: 8, answer: 'COCOA', clue: 'A warm chocolate drink.' },
+  { id: 'blizzard', number: 15, direction: 'across', row: 11, col: 4, answer: 'BLIZZARD', clue: 'A strong snowstorm with wind that makes it hard to see.' },
 ]
 
 export const winterUpperCrosswordSize = 18
