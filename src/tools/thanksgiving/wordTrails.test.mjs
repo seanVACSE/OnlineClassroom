@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { adjacent, extendTrail, matchingTrail, trailPuzzles } from './wordTrailsData.ts'
+import { winterTrailPuzzles } from '../winter/wordTrailsData.ts'
 
-test('both puzzles cover every cell exactly once with connected words and an edge-to-edge word', () => {
-  assert.equal(trailPuzzles.length, 2)
-  for (const puzzle of trailPuzzles) {
+test('seasonal puzzles cover every cell exactly once with connected words and an edge-to-edge word', () => {
+  assert.equal(winterTrailPuzzles.length, 2)
+  for (const puzzle of [...trailPuzzles, ...winterTrailPuzzles]) {
     const width = puzzle.rows[0].length
     assert.equal(width, 6)
     assert.equal(puzzle.rows.length, 6)
@@ -39,4 +40,15 @@ test('paths allow adjacent letters, undo, and reject repeats and jumps', () => {
   assert.deepEqual(extendTrail([0, 7], 0, 6), [0])
   assert.deepEqual(extendTrail([0, 7, 8], 0, 6), [0, 7, 8])
   assert.deepEqual(extendTrail([0], 5, 6), [0])
+})
+
+test('winter theme words take different, winding routes across opposite edges', () => {
+  const [first, second] = winterTrailPuzzles.map((puzzle) => puzzle.words.find((word) => word.special).cells)
+  assert.notDeepEqual(first, second)
+  assert.ok(first.some((cell) => cell % 6 === 0) && first.some((cell) => cell % 6 === 5))
+  assert.ok(second.some((cell) => cell < 6) && second.some((cell) => cell >= 30))
+  for (const path of [first, second]) {
+    const steps = path.slice(1).map((cell, index) => [Math.floor(cell / 6) - Math.floor(path[index] / 6), cell % 6 - path[index] % 6].join(','))
+    assert.ok(new Set(steps).size > 1)
+  }
 })

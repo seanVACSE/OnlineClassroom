@@ -192,6 +192,8 @@
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
+.home-tool-image--winter { background: #d7effa; color: #236087; }
+
 .home-tool-fallback {
   grid-area: 1 / 1;
 }

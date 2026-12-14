@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { buildCrosswordCells, crosswordSize, crosswordWords, matchesAnswer, revealedLetter, wordCells } from './crosswordData.ts'
 import { upperCrosswordSize, upperCrosswordWords } from './crosswordUpperData.ts'
+import { winterCrosswordSize, winterCrosswordWords, winterUpperCrosswordSize, winterUpperCrosswordWords } from '../winter/crosswordData.ts'
 
-for (const [label, size, words, expected] of [['2-3', crosswordSize, crosswordWords, 12], ['4-6', upperCrosswordSize, upperCrosswordWords, 20]]) {
+for (const [label, size, words, expected] of [['Thanksgiving 2-3', crosswordSize, crosswordWords, 12], ['Thanksgiving 4-6', upperCrosswordSize, upperCrosswordWords, 20], ['Winter 2-3', winterCrosswordSize, winterCrosswordWords, 12], ['Winter 4-6', winterUpperCrosswordSize, winterUpperCrosswordWords, 20]]) {
 test(`${label} crossword has unique, connected, correctly numbered words`, () => {
   assert.equal(words.length, expected)
   assert.equal(new Set(words.map((word) => word.id)).size, words.length)

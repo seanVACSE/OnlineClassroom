@@ -3,6 +3,7 @@ import { ArrowLeft, Grid2X2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { buildCrosswordCells, crosswordSize, crosswordWords, matchesAnswer, revealedLetter, type CrosswordWord } from './crosswordData'
 import { upperCrosswordSize, upperCrosswordWords } from './crosswordUpperData'
+import { winterCrosswordSize, winterCrosswordWords, winterUpperCrosswordSize, winterUpperCrosswordWords } from '../winter/crosswordData'
 import { crosswordPdfBase64 } from './crosswordPdf'
 import { submitTracingPdf } from '../tracing/tracingSubmit'
 import '../tracing/Tracing.css'
@@ -10,12 +11,17 @@ import './Crossword.css'
 
 const lowerCells = buildCrosswordCells(crosswordSize, crosswordWords)
 const upperCells = buildCrosswordCells(upperCrosswordSize, upperCrosswordWords)
+const winterLowerCells = buildCrosswordCells(winterCrosswordSize, winterCrosswordWords)
+const winterUpperCells = buildCrosswordCells(winterUpperCrosswordSize, winterUpperCrosswordWords)
 
-export function Crossword({ level = '2-3' }: { level?: '2-3' | '4-6' }) {
+export function Crossword({ level = '2-3', theme = 'thanksgiving' }: { level?: '2-3' | '4-6'; theme?: 'thanksgiving' | 'winter' }) {
   const upper = level === '4-6'
-  const words = upper ? upperCrosswordWords : crosswordWords
-  const size = upper ? upperCrosswordSize : crosswordSize
-  const cells = upper ? upperCells : lowerCells
+  const winter = theme === 'winter'
+  const title = winter ? 'Winter' : 'Thanksgiving'
+  const back = `/tools/${theme}`
+  const words = winter ? (upper ? winterUpperCrosswordWords : winterCrosswordWords) : (upper ? upperCrosswordWords : crosswordWords)
+  const size = winter ? (upper ? winterUpperCrosswordSize : winterCrosswordSize) : (upper ? upperCrosswordSize : crosswordSize)
+  const cells = winter ? (upper ? winterUpperCells : winterLowerCells) : (upper ? upperCells : lowerCells)
   const [selectedId, setSelectedId] = useState(words[0].id)
   const [solved, setSolved] = useState<string[]>([])
   const [value, setValue] = useState('')
@@ -33,8 +39,8 @@ export function Crossword({ level = '2-3' }: { level?: '2-3' | '4-6' }) {
     setSubmitState('submitting')
     setSubmitError('')
     try {
-      const pdf = crosswordPdfBase64(name, size, words, solved)
-      const success = await submitTracingPdf(name, 'Thanksgiving Crossword 4-6', pdf)
+      const pdf = crosswordPdfBase64(name, size, words, solved, title)
+      const success = await submitTracingPdf(name, `${title} Crossword 4-6`, pdf)
       if (!success) throw new Error('The server did not confirm the submission.')
       setSubmitState('success')
     } catch (error) {
@@ -63,10 +69,10 @@ export function Crossword({ level = '2-3' }: { level?: '2-3' | '4-6' }) {
     }
   }
 
-  return <main className="crossword-page">
+  return <main className={`crossword-page${winter ? ' crossword-page--winter' : ''}`}>
     <header className="crossword-header">
-      <Link to="/tools/thanksgiving" className="back-link"><ArrowLeft size={17} /> Back to Thanksgiving</Link>
-      <h1>Thanksgiving Crossword <span>Grades {upper ? '4–6' : '2–3'}</span></h1>
+      <Link to={back} className="back-link"><ArrowLeft size={17} /> Back to {title}</Link>
+      <h1>{title} Crossword <span>Grades {upper ? '4–6' : '2–3'}</span></h1>
     </header>
     <p className="crossword-intro">Choose a clue, type your answer, and check it. Correct words appear in the puzzle!</p>
     <div className="crossword-layout">
@@ -124,7 +130,7 @@ export function Crossword({ level = '2-3' }: { level?: '2-3' | '4-6' }) {
       <div className="tracing-modal">
         {submitState === 'success' ? <>
           <p id="crossword-submit-title">Your crossword was submitted!</p>
-          <div className="tracing-modal-actions"><button type="button" onClick={() => setSubmitState('idle')}>Close</button><Link to="/tools/thanksgiving">Back to Thanksgiving</Link></div>
+          <div className="tracing-modal-actions"><button type="button" onClick={() => setSubmitState('idle')}>Close</button><Link to={back}>Back to {title}</Link></div>
         </> : submitState === 'submitting' ? <p id="crossword-submit-title">Submitting…</p> : <form className="crossword-submit-form" onSubmit={(event) => void submit(event)}>
           <p id="crossword-submit-title">{submitState === 'error' ? 'Submission failed. Please try again.' : 'Submit your crossword?'}</p>
           <p>{solved.length} of {words.length} words solved. Your PDF will show your current progress.</p>

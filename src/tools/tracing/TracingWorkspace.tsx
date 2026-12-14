@@ -19,9 +19,11 @@ const ZOOM_STEP = 0.25
 
 type SubmitState = 'idle' | 'confirming' | 'submitting' | 'success' | 'error'
 
-export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: TracingAssignment } = {}) {
+export function TracingWorkspace({ turkeyAssignment, winterAssignment }: { turkeyAssignment?: TracingAssignment; winterAssignment?: TracingAssignment } = {}) {
   const { assignmentId } = useParams()
-  const assignment = turkeyAssignment ?? (assignmentId ? getTracingAssignment(assignmentId) : undefined)
+  const activityAssignment = turkeyAssignment ?? winterAssignment
+  const writingTheme = winterAssignment ? 'winter' : 'thanksgiving'
+  const assignment = activityAssignment ?? (assignmentId ? getTracingAssignment(assignmentId) : undefined)
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [tool, setTool] = useState<TraceTool>('pen')
@@ -41,18 +43,18 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [studentName, setStudentName] = useState('')
   const [writing, setWriting] = useState<TurkeyWriting>(() => {
-    if (!turkeyAssignment) return { ...emptyTurkeyWriting }
+    if (!activityAssignment) return { ...emptyTurkeyWriting }
     try {
-      return loadTurkeyWriting(turkeyAssignment.images[0].fileName)
+      return loadTurkeyWriting(activityAssignment.images[0].fileName, writingTheme)
     } catch (error) {
       console.error('[turkey writing] could not load saved writing', error)
       return { ...emptyTurkeyWriting }
     }
   })
   const [writingError, setWritingError] = useState(() => {
-    if (!turkeyAssignment) return ''
+    if (!activityAssignment) return ''
     try {
-      loadTurkeyWriting(turkeyAssignment.images[0].fileName)
+      loadTurkeyWriting(activityAssignment.images[0].fileName, writingTheme)
       return ''
     } catch {
       return 'Could not load saved writing on this device. Your earlier writing may not be available.'
@@ -231,7 +233,7 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
     setSubmitState('submitting')
     setSubmitError(null)
     try {
-      const pdfData = await exportAssignmentAsPdfBase64(assignment, strokesByFile, turkeyAssignment ? writing : undefined)
+      const pdfData = await exportAssignmentAsPdfBase64(assignment, strokesByFile, activityAssignment ? writing : undefined, !!winterAssignment)
       const success = await submitTracingPdf(studentName.trim() || 'Unknown', assignment.name, pdfData)
       if (success) {
         setSubmitState('success')
@@ -245,7 +247,7 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
       setSubmitError(error instanceof Error ? error.message : 'Unknown error')
       setSubmitState('error')
     }
-  }, [assignment, studentName, strokesByFile, turkeyAssignment, writing])
+  }, [assignment, studentName, strokesByFile, activityAssignment, winterAssignment, writing])
 
   const handleColorSelect = useCallback((value: string) => {
     setColor(value)
@@ -263,9 +265,9 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
   function updateWriting(field: keyof TurkeyWriting, value: string) {
     const next = { ...writing, [field]: value }
     setWriting(next)
-    if (!turkeyAssignment) return
+    if (!activityAssignment) return
     try {
-      saveTurkeyWriting(turkeyAssignment.images[0].fileName, next)
+      saveTurkeyWriting(activityAssignment.images[0].fileName, next, writingTheme)
       setWritingError('')
     } catch (error) {
       console.error('[turkey writing] could not save writing', error)
@@ -273,13 +275,15 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
     }
   }
 
-  const back = turkeyAssignment ? '/tools/thanksgiving' : '/tools/tracing'
+  const back = winterAssignment ? '/tools/winter' : turkeyAssignment ? '/tools/thanksgiving' : '/tools/tracing'
+  const backLabel = winterAssignment ? 'Back to Winter' : turkeyAssignment ? 'Back to Thanksgiving' : 'Back to assignments'
 
   return (
     <main ref={containerRef} className={`tracing-workspace${isFullscreen ? ' is-fullscreen' : ''}`}>
-      <Link className="back-link" to={back}><ArrowLeft size={17} /> {turkeyAssignment ? 'Back to Thanksgiving' : 'Back to assignments'}</Link>
+      <Link className="back-link" to={back}><ArrowLeft size={17} /> {backLabel}</Link>
       <h1>{assignment.name}</h1>
       {turkeyAssignment && <p className="turkey-instructions">Draw a disguise for your turkey so it will not be eaten!</p>}
+      {winterAssignment && <p className="turkey-instructions">Draw a winter picture and tell us about it!</p>}
 
       <div className="tracing-toolbar">
         <button type="button" className={tool === 'pen' && !isHandTool ? 'active' : ''} onClick={() => { setTool('pen'); setIsHandTool(false) }}>
@@ -365,7 +369,7 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
         </div>
       </div>
 
-      {!turkeyAssignment && <div className="tracing-nav">
+      {!activityAssignment && <div className="tracing-nav">
         <button type="button" disabled={currentIndex === 0} onClick={() => setCurrentIndex((i) => i - 1)}>
           Previous
         </button>
@@ -379,15 +383,15 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
         </button>
       </div>}
 
-      {turkeyAssignment && <section className="turkey-writing" aria-labelledby="turkey-writing-title">
-        <h2 id="turkey-writing-title">Tell us about your turkey</h2>
-        <label>My turkey's name is
+      {activityAssignment && <section className="turkey-writing" aria-labelledby="turkey-writing-title">
+        <h2 id="turkey-writing-title">{winterAssignment ? 'Tell us about your winter drawing' : 'Tell us about your turkey'}</h2>
+        <label>{winterAssignment ? 'My drawing is called' : "My turkey's name is"}
           <input value={writing.turkeyName} maxLength={200} onChange={(event) => updateWriting('turkeyName', event.target.value)} />
         </label>
-        <label>My turkey is dressed as
+        <label>{winterAssignment ? 'In my drawing I see' : 'My turkey is dressed as'}
           <input value={writing.disguise} maxLength={200} onChange={(event) => updateWriting('disguise', event.target.value)} />
         </label>
-        <label>You should not eat me because
+        <label>{winterAssignment ? 'My favorite thing about winter is' : 'You should not eat me because'}
           <textarea value={writing.reason} maxLength={1000} onChange={(event) => updateWriting('reason', event.target.value)} />
         </label>
         {writingError && <p className="turkey-save-error" role="alert">{writingError}</p>}
@@ -397,7 +401,7 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
           const blank = { ...emptyTurkeyWriting }
           setWriting(blank)
           try {
-            saveTurkeyWriting(turkeyAssignment.images[0].fileName, blank)
+            saveTurkeyWriting(activityAssignment.images[0].fileName, blank, writingTheme)
             setWritingError('')
           } catch (error) {
             console.error('[turkey writing] could not clear saved writing', error)
@@ -409,7 +413,7 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
       {submitState === 'confirming' && (
         <div className="tracing-modal-overlay" role="dialog" aria-modal="true">
           <div className="tracing-modal">
-            <p>{turkeyAssignment ? 'Submit your turkey drawing and writing?' : 'Submit this tracing?'}</p>
+            <p>{winterAssignment ? 'Submit your winter drawing and writing?' : turkeyAssignment ? 'Submit your turkey drawing and writing?' : 'Submit this tracing?'}</p>
             <label className="tracing-name-field">
               <span>Your name (optional)</span>
               <input
@@ -453,9 +457,9 @@ export function TracingWorkspace({ turkeyAssignment }: { turkeyAssignment?: Trac
         <div className="tracing-modal-overlay" role="dialog" aria-modal="true">
           <div className="tracing-modal tracing-modal-success">
             <CheckCircle2 size={56} className="tracing-success-icon" />
-            <p>{turkeyAssignment ? 'Great job! Your turkey was submitted.' : 'Great job! Your tracing was submitted.'}</p>
+            <p>{winterAssignment ? 'Great job! Your winter drawing was submitted.' : turkeyAssignment ? 'Great job! Your turkey was submitted.' : 'Great job! Your tracing was submitted.'}</p>
             <div className="tracing-modal-actions">
-              <Link className="tracing-export" to={back}>{turkeyAssignment ? 'Back to Thanksgiving' : 'Back to assignments'}</Link>
+              <Link className="tracing-export" to={back}>{backLabel}</Link>
             </div>
           </div>
         </div>

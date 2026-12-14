@@ -2,13 +2,16 @@ import { useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { extendTrail, matchingTrail, trailPuzzles } from './wordTrailsData'
+import { winterTrailPuzzles } from '../winter/wordTrailsData'
 import './WordTrails.css'
 
 interface PuzzleProgress {
   found: string[]
 }
 
-export function WordTrails() {
+export function WordTrails({ theme = 'thanksgiving' }: { theme?: 'thanksgiving' | 'winter' }) {
+  const puzzles = theme === 'winter' ? winterTrailPuzzles : trailPuzzles
+  const title = theme === 'winter' ? 'Winter' : 'Thanksgiving'
   const [puzzleIndex, setPuzzleIndex] = useState(0)
   const [progress, setProgress] = useState<Record<string, PuzzleProgress>>({})
   const [path, setPath] = useState<number[]>([])
@@ -17,7 +20,7 @@ export function WordTrails() {
   const pathRef = useRef<number[]>([])
   const pointer = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null)
   const gridRef = useRef<HTMLDivElement>(null)
-  const puzzle = trailPuzzles[puzzleIndex]
+  const puzzle = puzzles[puzzleIndex]
   const columns = puzzle.rows[0].length
   const letters = puzzle.rows.join('').split('')
   const found = progress[puzzle.id]?.found ?? []
@@ -110,13 +113,13 @@ export function WordTrails() {
     return cells.map((cell) => `${(cell % columns + 0.5) * 100 / columns},${(Math.floor(cell / columns) + 0.5) * 100 / puzzle.rows.length}`).join(' ')
   }
 
-  return <main className="trails-page">
+  return <main className={`trails-page${theme === 'winter' ? ' trails-page--winter' : ''}`}>
     <header className="trails-header">
-      <Link to="/tools/thanksgiving" className="back-link"><ArrowLeft size={18} /> Back to Thanksgiving</Link>
-      <h1>Thanksgiving Word Trails</h1>
+      <Link to={`/tools/${theme}`} className="back-link"><ArrowLeft size={18} /> Back to {title}</Link>
+      <h1>{title} Word Trails</h1>
     </header>
     <nav className="trails-puzzles" aria-label="Choose a puzzle">
-      {trailPuzzles.map((item, index) => <button key={item.id} type="button" aria-pressed={puzzleIndex === index} onClick={() => changePuzzle(index)}>{item.name}</button>)}
+      {puzzles.map((item, index) => <button key={item.id} type="button" aria-pressed={puzzleIndex === index} onClick={() => changePuzzle(index)}>{item.name}</button>)}
     </nav>
     <div className="trails-layout">
       <section className="trails-board-panel" aria-label={`${puzzle.name} letter puzzle`}>

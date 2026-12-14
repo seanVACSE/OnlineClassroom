@@ -47,6 +47,26 @@
 .trails-info p { line-height: 1.45; }
 .trails-found { display: flex; flex-wrap: wrap; gap: 8px; min-height: 20px; margin: 12px 0; padding: 0; list-style: none; }
 .trails-found li { padding: 5px 10px; border-radius: 8px; background: #e2eee4; font-weight: 700; }
+.trails-page--winter { color: #173c59; }
+.trails-page--winter .back-link { color: #285d7d; }
+.trails-page--winter .trails-puzzles button,
+.trails-page--winter .trails-actions button { border-color: #9abed1; background: #f7fcff; color: #285d7d; }
+.trails-page--winter .trails-puzzles button[aria-pressed="true"],
+.trails-page--winter .trails-actions button:first-child { border-color: #236b96; background: #236b96; color: white; }
+.trails-page--winter button:focus-visible,
+.trails-page--winter a:focus-visible { outline-color: #236087; }
+.trails-page--winter .trails-grid { border-color: #9abed1; background: #e6f4fb; }
+.trails-page--winter .trails-cell { background: #fff; color: #173c59; }
+.trails-page--winter .trails-cell.is-found { background: #b6dff2; }
+.trails-page--winter .trails-cell.is-special { background: #d7cdf4; }
+.trails-page--winter .trails-cell.is-active { background: #8bc9df; }
+.trails-page--winter .trails-cell.is-hint { outline-color: #7856ad; }
+.trails-page--winter .trails-line-found { stroke: #b6dff2; }
+.trails-page--winter .trails-line-special { stroke: #d7cdf4; }
+.trails-page--winter .trails-line-active { stroke: #8bc9df; }
+.trails-page--winter .trails-feedback { color: #285d7d; }
+.trails-page--winter .trails-info { border-color: #c7e2ef; background: #f3faff; }
+.trails-page--winter .trails-found li { background: #dceff9; }
 @media (max-width: 760px) {
   .trails-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .trails-board-panel { width: min(100%, 480px); margin: 0 auto; }

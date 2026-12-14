@@ -1,7 +1,7 @@
 import { jsPDF } from 'jspdf'
 import { buildCrosswordCells, revealedLetter, type CrosswordWord } from './crosswordData'
 
-export function crosswordPdfBase64(name: string, size: number, words: CrosswordWord[], solved: string[]): string {
+export function crosswordPdfBase64(name: string, size: number, words: CrosswordWord[], solved: string[], theme = 'Thanksgiving'): string {
   const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'letter' })
   const margin = 30
   const cellSize = Math.min(28, 500 / size)
@@ -11,7 +11,7 @@ export function crosswordPdfBase64(name: string, size: number, words: CrosswordW
 
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(18)
-  doc.text('Thanksgiving Crossword - Grades 4-6', margin, 30)
+  doc.text(`${theme} Crossword - Grades 4-6`, margin, 30)
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(12)
   doc.text(`Student: ${name}`, margin, 49, { maxWidth: 450 })

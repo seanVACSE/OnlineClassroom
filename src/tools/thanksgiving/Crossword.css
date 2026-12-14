@@ -43,6 +43,24 @@
 .crossword-submit { margin: 12px 0 0 8px; }
 .crossword-submit-form { display: grid; width: 100%; gap: 14px; }
 .crossword-submit-error { color: #a33324; }
+.crossword-page--winter { color: #173c59; }
+.crossword-page--winter .crossword-header h1 span,
+.crossword-page--winter .crossword-progress,
+.crossword-page--winter .crossword-feedback,
+.crossword-page--winter .crossword-clue span { color: #285d7d; }
+.crossword-page--winter .crossword-grid { background: #326483; }
+.crossword-page--winter .crossword-cell { border-color: #9abed1; color: #173c59; }
+.crossword-page--winter .crossword-cell.is-active { background: #c9efff; border-color: #397fa3; }
+.crossword-page--winter .crossword-cell:focus-visible,
+.crossword-page--winter .crossword-clue:focus-visible { outline-color: #236087; }
+.crossword-page--winter .crossword-answer { border-color: #c7e2ef; background: #f7fcff; }
+.crossword-page--winter .crossword-answer label span { color: #456a80; }
+.crossword-page--winter .crossword-answer input { border-color: #9abed1; color: #173c59; }
+.crossword-page--winter .crossword-answer button,
+.crossword-page--winter .crossword-submit { background: #236b96; }
+.crossword-page--winter .crossword-answer button:disabled { background: #91b4c7; }
+.crossword-page--winter .crossword-clue.is-selected { border-color: #80b7d2; background: #e0f5ff; }
+.crossword-page--winter .crossword-reset { background: #527d94; }
 @media (max-width: 1000px) {
   .crossword-layout { grid-template-columns: minmax(0, 1fr); }
   .crossword-board-section { width: min(100%, 600px); margin: 0 auto; }

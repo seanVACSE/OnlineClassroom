@@ -12,6 +12,12 @@ Crossword 4–6 has 20 more challenging Thanksgiving and fall-themed words and u
 
 Word Trails has Thanksgiving Foods and Fall Things puzzles. Drag through adjacent letters (including diagonally), or tap letters in order and choose Check word. Tap the previous letter to undo a step; tap the last letter again to check. Find every theme word and the special edge-to-edge word. Each letter belongs to one word. A starting-letter hint is available, and each puzzle's progress lasts until the activity is left.
 
+## Winter
+
+Winter includes two winter-themed crosswords (12 words for grades 2–3 and 20 for grades 4–6), two Word Trails puzzles, and a drawing activity with three writing prompts. The games work like their Thanksgiving counterparts; the grades 4–6 crossword and the drawing can be submitted as PDFs. Drawing and writing are saved locally on the device; use Start over between students on a shared device.
+
+The drawing currently uses a blank page. To use a Canva design, export the page as a PNG, add it to `src/assets/winter`, and change the `drawing` import in `src/tools/winter/Winter.tsx` to that PNG. The workspace cannot use a PDF directly. Keep the `fileName` value in the winter assignment unchanged to preserve saved student work, and rebuild and deploy after changing the image.
+
 ## Shape Playground
 
 Select a shape or text and drag its round handles to resize it, or drag the handle above it to rotate it. The handles have larger touch targets to make them easier to use on a touchscreen. Choose Text to add words, then edit them in the text field; use the color palette to change the selected text's color.

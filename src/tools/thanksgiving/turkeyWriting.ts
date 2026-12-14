@@ -6,12 +6,12 @@ export interface TurkeyWriting {
 
 export const emptyTurkeyWriting: TurkeyWriting = { turkeyName: '', disguise: '', reason: '' }
 
-export function turkeyWritingKey(fileName: string): string {
-  return `vacse:thanksgiving:turkey-writing:${fileName}`
+export function turkeyWritingKey(fileName: string, theme: 'thanksgiving' | 'winter' = 'thanksgiving'): string {
+  return `vacse:${theme}:${theme === 'winter' ? 'winter-writing' : 'turkey-writing'}:${fileName}`
 }
 
-export function loadTurkeyWriting(fileName: string): TurkeyWriting {
-  const raw = localStorage.getItem(turkeyWritingKey(fileName))
+export function loadTurkeyWriting(fileName: string, theme: 'thanksgiving' | 'winter' = 'thanksgiving'): TurkeyWriting {
+  const raw = localStorage.getItem(turkeyWritingKey(fileName, theme))
   if (!raw) return { ...emptyTurkeyWriting }
   const value: unknown = JSON.parse(raw)
   if (typeof value !== 'object' || value === null ||
@@ -23,6 +23,6 @@ export function loadTurkeyWriting(fileName: string): TurkeyWriting {
   return { turkeyName: value.turkeyName, disguise: value.disguise, reason: value.reason }
 }
 
-export function saveTurkeyWriting(fileName: string, value: TurkeyWriting): void {
-  localStorage.setItem(turkeyWritingKey(fileName), JSON.stringify(value))
+export function saveTurkeyWriting(fileName: string, value: TurkeyWriting, theme: 'thanksgiving' | 'winter' = 'thanksgiving'): void {
+  localStorage.setItem(turkeyWritingKey(fileName, theme), JSON.stringify(value))
 }

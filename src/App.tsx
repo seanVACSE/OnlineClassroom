@@ -1,4 +1,4 @@
-import { ArrowLeft, Leaf, PenLine, Shapes } from 'lucide-react'
+import { ArrowLeft, Leaf, PenLine, Shapes, Snowflake } from 'lucide-react'
 import { Link, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { TracingAssignmentList } from './tools/tracing/TracingAssignmentList'
 import { TracingWorkspace } from './tools/tracing/TracingWorkspace'
@@ -7,6 +7,7 @@ import { ShapeActivitySelect, ShapeGradeSelect, ShapeGame } from './tools/shape-
 import { ThanksgivingPage, TurkeyWorkspace } from './tools/thanksgiving/Thanksgiving'
 import { Crossword } from './tools/thanksgiving/Crossword'
 import { WordTrails } from './tools/thanksgiving/WordTrails'
+import { WinterPage, WinterWorkspace } from './tools/winter/Winter'
 import turkeyLogo from './assets/thanksgiving/turkeys/turkeyLogo.webp'
 import './App.css'
 
@@ -14,6 +15,7 @@ const tools = [
   { id: 'tracing', name: 'Tracing', icon: PenLine, image: `${import.meta.env.BASE_URL}images/home/tracing.png` },
   { id: 'shape-playground', name: 'Shape Playground', icon: Shapes, image: `${import.meta.env.BASE_URL}images/home/shape-playground.png` },
   { id: 'thanksgiving', name: 'Thanksgiving', icon: Leaf, image: turkeyLogo },
+  { id: 'winter', name: 'Winter', icon: Snowflake },
 ]
 
 const HOME_IMAGES = {
@@ -38,9 +40,9 @@ function HomePage() {
         <div className="home-tool-grid">
           {tools.map(({ id, name, icon: Icon, image }) => (
             <Link className="home-tool-link" to={`/tools/${id}`} key={id} aria-label={name}>
-              <span className="home-tool-image">
+              <span className={`home-tool-image${id === 'winter' ? ' home-tool-image--winter' : ''}`}>
                 <Icon className="home-tool-fallback" size={76} strokeWidth={1.5} aria-hidden="true" />
-                <img src={image} alt="" onError={(event) => { event.currentTarget.hidden = true }} />
+                {image && <img src={image} alt="" onError={(event) => { event.currentTarget.hidden = true }} />}
               </span>
               <span className="home-tool-title">{name}</span>
             </Link>
@@ -78,6 +80,11 @@ function App() {
       <Route path="/tools/thanksgiving/crossword" element={<Crossword />} />
       <Route path="/tools/thanksgiving/crossword-4-6" element={<Crossword level="4-6" />} />
       <Route path="/tools/thanksgiving/word-trails" element={<WordTrails />} />
+      <Route path="/tools/winter" element={<WinterPage />} />
+      <Route path="/tools/winter/drawing" element={<WinterWorkspace />} />
+      <Route path="/tools/winter/crossword" element={<Crossword theme="winter" />} />
+      <Route path="/tools/winter/crossword-4-6" element={<Crossword theme="winter" level="4-6" />} />
+      <Route path="/tools/winter/word-trails" element={<WordTrails theme="winter" />} />
       <Route path="/tools/shape-playground" element={<ShapeActivitySelect />} />
       <Route path="/tools/shape-playground/free" element={<ShapePlayground />} />
       <Route path="/tools/shape-playground/grades/:grade" element={<ShapeGradeSelect />} />
